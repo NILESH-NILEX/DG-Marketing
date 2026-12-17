@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Request a performance and growth marketing consultation with Nilesh HUB."
+    />
+    <title>Consultation | Nilesh HUB</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html" aria-label="Nilesh HUB home">
+          <span class="brand-mark" aria-hidden="true">NH</span>
+          <span>Nilesh HUB</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="consultation.html" aria-current="page">Consultation</a>
+          <a class="button" href="contact.html">Contact us <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="container">
+        <header class="page-hero">
+          <p class="eyebrow">A focused conversation about what’s next</p>
+          <h1 class="page-title">Make growth <span class="serif">make sense.</span></h1>
+          <p class="page-intro">
+            Bring the challenge you’re working through. We’ll look at your goals, current
+            marketing, and the next opportunities worth testing.
+          </p>
+        </header>
+
+        <section class="section pricing-section" aria-labelledby="pricing-title">
+          <header class="section-heading pricing-heading">
+            <p class="eyebrow">Ways to work together</p>
+            <h2 id="pricing-title">Choose Your Growth Plan</h2>
+            <p>Flexible growth solutions designed to scale your business.</p>
+          </header>
+
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div class="pricing-card-top">
+                <p class="pricing-type">ONE-TIME ENGAGEMENT</p>
+                <h3>Growth Audit</h3>
+                <p class="pricing-description">Get a clear view of what’s working, what’s not, and where to focus next.</p>
+                <p class="pricing-period">One-time</p>
+              </div>
+              <ul class="pricing-features">
+                <li>Full account and funnel review</li>
+                <li>Tracking and measurement check</li>
+                <li>Prioritized opportunity list</li>
+                <li>60-minute findings walkthrough</li>
+              </ul>
+              <a class="button button-secondary pricing-button" href="#consultation-form" data-plan="growth-audit">Book an Audit <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="pricing-card pricing-card-popular">
+              <div class="popular-badge">Most Popular</div>
+              <div class="pricing-card-top">
+                <p class="pricing-type">ONGOING PARTNERSHIP</p>
+                <h3>Fractional Growth Partner</h3>
+                <p class="pricing-description">Bring experienced growth leadership and execution into your team.</p>
+                <p class="pricing-period">Monthly</p>
+              </div>
+              <ul class="pricing-features">
+                <li>Everything included in Growth Audit</li>
+                <li>Campaign building and management</li>
+                <li>Creative and landing-page testing</li>
+                <li>Weekly reporting and syncs</li>
+                <li>Direct access to the growth team</li>
+              </ul>
+              <a class="button pricing-button" href="#consultation-form" data-plan="fractional-growth-partner">Book a Call <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="pricing-card">
+              <div class="pricing-card-top">
+                <p class="pricing-type">BESPOKE ENGAGEMENT</p>
+                <h3>Full-Funnel Scale</h3>
+                <p class="pricing-description">A connected growth program built around your business and scale goals.</p>
+                <p class="pricing-period">Custom</p>
+              </div>
+              <ul class="pricing-features">
+                <li>Everything included in Growth Partner</li>
+                <li>Multi-platform scaling plan</li>
+                <li>Full creative strategy</li>
+                <li>Dedicated growth support</li>
+              </ul>
+              <a class="button button-secondary pricing-button" href="#consultation-form" data-plan="full-funnel-scale">Talk to Us <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="pricing-disclaimer">
+            Pricing is scoped per engagement after your discovery call — no one-size-fits-all packages.
+          </p>
+        </section>
+
+        <form
+          id="consultation-form"
+          class="content-panel form-grid"
+          action="https://formsubmit.co/nileshameta504@gmail.com"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="New consultation request — Nilesh HUB" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" />
+          <div class="field-full consultation-form-heading">
+            <p class="eyebrow">Start a conversation</p>
+            <h2>Tell us about your growth goals</h2>
+          </div>
+          <div class="field">
+            <label for="consult-name">Your name</label>
+            <input id="consult-name" name="name" autocomplete="name" required placeholder="Name" />
+          </div>
+          <div class="field">
+            <label for="consult-email">Email address</label>
+            <input id="consult-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com" />
+          </div>
+          <p class="form-note field-full">Use an email address where we can reach you.</p>
+          <div class="field">
+            <label for="consult-company">Company or brand</label>
+            <input id="consult-company" name="company" autocomplete="organization" required placeholder="Your business" />
+          </div>
+          <div class="field">
+            <label for="consult-website">Website</label>
+            <input id="consult-website" name="website" type="url" autocomplete="url" placeholder="https://" />
+          </div>
+          <div class="field field-full">
+            <label for="consult-plan">Plan you’re interested in <span class="optional-label">(optional)</span></label>
+            <select id="consult-plan" name="plan">
+              <option value="" selected>Not sure yet</option>
+              <option value="growth-audit">Growth Audit — One-time</option>
+              <option value="fractional-growth-partner">Fractional Growth Partner — Monthly</option>
+              <option value="full-funnel-scale">Full-Funnel Scale — Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="consult-focus">What would you like to work on?</label>
+            <select id="consult-focus" name="focus" required>
+              <option value="" disabled selected>Select a focus area</option>
+              <option>Paid media performance</option>
+              <option>Growth strategy</option>
+              <option>Funnel and conversion improvement</option>
+              <option>Measurement and tracking</option>
+              <option>Scaling a winning channel</option>
+              <option>Other growth challenge</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="consult-spend">Current monthly ad spend</label>
+            <select id="consult-spend" name="monthly-ad-spend">
+              <option value="" selected>Choose a range (optional)</option>
+              <option>Not advertising yet</option>
+              <option>Under ₹1 lakh</option>
+              <option>₹1 lakh–₹5 lakh</option>
+              <option>₹5 lakh–₹25 lakh</option>
+              <option>₹25 lakh+</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="consult-context">What’s the main challenge or goal?</label>
+            <textarea id="consult-context" name="context" required placeholder="A little context helps us make the conversation useful from the start."></textarea>
+          </div>
+          <button class="button field-full" type="submit">Request a consultation <span aria-hidden="true">↗</span></button>
+          <p class="form-note field-full">Your details are sent to Nilesh HUB by FormSubmit. Spam protection is enabled.</p>
+          <p class="form-status field-full" data-form-status role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="section" aria-labelledby="consult-steps-title">
+          <header class="section-heading">
+            <p class="eyebrow">Simple by design</p>
+            <h2 id="consult-steps-title">A useful conversation in <span class="serif">three steps.</span></h2>
+            <p>No deck or hard sell—just a structured way to get to the signal.</p>
+          </header>
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-index">01 / CONTEXT</span>
+              <h3>Share the picture</h3>
+              <p>Tell us about your business, goals, current marketing, and the challenge on your mind.</p>
+            </article>
+            <article class="card">
+              <span class="card-index">02 / CONVERSATION</span>
+              <h3>Find the signal</h3>
+              <p>We’ll discuss what is working, what is getting in the way, and what deserves a closer look.</p>
+            </article>
+            <article class="card">
+              <span class="card-index">03 / NEXT STEP</span>
+              <h3>Leave with direction</h3>
+              <p>Get a clearer view of possible priorities and practical next steps for growth.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="consult-faq-title">
+          <header class="section-heading">
+            <p class="eyebrow">Good to know</p>
+            <h2 id="consult-faq-title">Questions before <span class="serif">we talk?</span></h2>
+          </header>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Who is a consultation for?</summary>
+              <p>It’s for teams looking for a clearer performance marketing or growth strategy, whether they’re starting out or looking to improve existing activity.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need to be running ads already?</summary>
+              <p>No. You can use the consultation to discuss a new growth plan, existing campaigns, measurement, or funnel opportunities.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is this form a confirmed booking?</summary>
+              <p>No. It sends a consultation request by email, but it does not reserve a calendar slot.</p>
+            </details>
+          </div>
+        </section>
+
+        <aside class="closing-cta">
+          <div>
+            <h2>Want to know who you’ll be working with?</h2>
+            <p>Meet Nilesh and learn how Nilesh HUB approaches growth.</p>
+          </div>
+          <a class="button" href="about.html">About Nilesh HUB <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wrap">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">NH</span><span>Nilesh HUB</span></a>
+        <span>Less noise. More growth.</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="consultation.html" aria-current="page">Consultation</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
