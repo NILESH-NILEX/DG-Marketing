@@ -6,15 +6,43 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-window.fbq('init', '1668956884719281');
-window.fbq('track', 'PageView');
-
+const leadMatchStorageKey = "meta_lead_match";
 const pageUrl = new URL(window.location.href);
 const isSuccessfulFormRedirect =
   pageUrl.searchParams.get("form") === "success" &&
   (pageUrl.pathname === "/" ||
     pageUrl.pathname === "/contact" ||
     pageUrl.pathname === "/consultation");
+
+let leadMatch = null;
+
+if (isSuccessfulFormRedirect) {
+  const storedLeadMatch = window.sessionStorage.getItem(leadMatchStorageKey);
+  window.sessionStorage.removeItem(leadMatchStorageKey);
+
+  if (storedLeadMatch) {
+    try {
+      leadMatch = JSON.parse(storedLeadMatch);
+    } catch (error) {
+      console.error("Unable to read Meta lead matching data.", error);
+    }
+  }
+}
+
+const userData = {};
+
+["em", "fn", "ln"].forEach((key) => {
+  if (leadMatch && typeof leadMatch[key] === "string" && leadMatch[key].trim()) {
+    userData[key] = leadMatch[key].trim().toLowerCase();
+  }
+});
+
+if (Object.keys(userData).length) {
+  window.fbq("init", "1668956884719281", userData);
+} else {
+  window.fbq('init', '1668956884719281');
+}
+window.fbq('track', 'PageView');
 
 if (isSuccessfulFormRedirect) {
   const formStatus = document.querySelector("[data-form-status]");
@@ -27,6 +55,42 @@ if (isSuccessfulFormRedirect) {
   pageUrl.searchParams.delete("form");
   window.history.replaceState({}, "", pageUrl.toString());
 }
+
+document.addEventListener("submit", (event) => {
+  const form = event.target;
+
+  if (!(form instanceof HTMLFormElement) || !form.action.includes("formsubmit.co")) {
+    return;
+  }
+
+  const fields = Array.from(form.elements);
+  const getValue = (...names) => {
+    const field = fields.find((item) =>
+      names.includes(item.name.trim().toLowerCase().replace(/[\s-]+/g, "_"))
+    );
+
+    return field ? field.value.trim().toLowerCase() : "";
+  };
+  const email = getValue("email");
+  const firstName = getValue("first_name");
+  const lastName = getValue("last_name");
+  const fullName = getValue("name", "full_name");
+  const [fullNameFirst = "", ...fullNameLast] = fullName.split(/\s+/);
+  const leadMatch = {
+    em: email,
+    fn: firstName || fullNameFirst,
+    ln: lastName || fullNameLast.join(" "),
+  };
+  const normalizedLeadMatch = Object.fromEntries(
+    Object.entries(leadMatch).filter(([, value]) => value)
+  );
+
+  if (Object.keys(normalizedLeadMatch).length) {
+    window.sessionStorage.setItem(leadMatchStorageKey, JSON.stringify(normalizedLeadMatch));
+  } else {
+    window.sessionStorage.removeItem(leadMatchStorageKey);
+  }
+});
 
 document.addEventListener("click", (event) => {
   const target = event.target;
