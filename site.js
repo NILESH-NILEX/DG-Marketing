@@ -12,7 +12,9 @@ window.fbq('track', 'PageView');
 const pageUrl = new URL(window.location.href);
 const isSuccessfulFormRedirect =
   pageUrl.searchParams.get("form") === "success" &&
-  (pageUrl.pathname === "/" || pageUrl.pathname === "/contact");
+  (pageUrl.pathname === "/" ||
+    pageUrl.pathname === "/contact" ||
+    pageUrl.pathname === "/consultation");
 
 if (isSuccessfulFormRedirect) {
   const formStatus = document.querySelector("[data-form-status]");
