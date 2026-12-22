@@ -59,7 +59,7 @@ if (isSuccessfulFormRedirect) {
 document.addEventListener("submit", (event) => {
   const form = event.target;
 
-  if (!(form instanceof HTMLFormElement) || !form.action.includes("formsubmit.co")) {
+  if (!(form instanceof HTMLFormElement) || form.action !== "https://script.google.com/macros/s/AKfycbwH0nBerObQAessWnD5CYv1-eO-qsRpmtCKYrH4FYnDhtuPcjMAfHHhz3TE8RpdOdeYeg/exec") {
     return;
   }
 
